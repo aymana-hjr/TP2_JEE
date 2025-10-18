@@ -1,0 +1,15 @@
+<%@ page contentType="text/html; charset=UTF-8" language="java"%>
+<%
+    //Recuperer le compteur depuis la session
+    Integer count=(Integer) session.getAttribute("count");
+    if(count==null){
+        count=0; //Initialisation
+
+    }
+    count++;
+    session.setAttribute("count",count);//sauvgarder dans la session
+%>
+<div style="background-color: aqua; padding: 10px;">
+    <h1>Header du site</h1>
+    <p>Nombre de pages vues dans cette session : <%=count%></p>
+</div>
